@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090914">
+<title>AniVerse — Discover Anime</title>
+<style>
+:root{--bg:#090914;--panel:#131326;--panel2:#1a1a32;--text:#f5f4ff;--muted:#aaa9c2;--purple:#9b6cff;--pink:#ff5fa2;--line:#292844}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#30205b 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090914eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:22px}.brand{font-size:22px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--purple)}nav{display:flex;gap:18px;margin-left:12px}a{color:inherit;text-decoration:none}nav a{color:var(--muted)}nav a:hover{color:white}.search{margin-left:auto;display:flex;gap:8px}.search input{width:min(250px,38vw);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:white;outline:none}.search input:focus{border-color:var(--purple)}
+main{max-width:1180px;margin:auto;padding:26px 20px 70px}.hero{min-height:330px;border:1px solid #514080;border-radius:24px;padding:38px;display:flex;align-items:end;overflow:hidden;position:relative;background:linear-gradient(90deg,#100d24 4%,#17102edb 48%,#17102e55),url('https://images.unsplash.com/photo-1578632767115-351773f6cd7f?auto=format&fit=crop&w=1500&q=85') center/cover}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090914a8,transparent 70%);pointer-events:none}.hero-content{position:relative;z-index:1;max-width:570px}.eyebrow{color:#d5c3ff;text-transform:uppercase;font-weight:800;letter-spacing:2px;font-size:11px}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.03;margin:10px 0}.hero p{color:#e1ddec;max-width:480px}.btn{display:inline-block;border:0;border-radius:12px;padding:11px 17px;background:linear-gradient(110deg,var(--purple),var(--pink));color:white;font-weight:800;cursor:pointer}.btn.secondary{background:#ffffff16;border:1px solid #ffffff3b;margin-left:8px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:34px 0 15px}.section-head h2{font-size:22px;margin:0}.filters{display:flex;gap:8px;flex-wrap:wrap}.chip{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 12px;cursor:pointer}.chip.active,.chip:hover{background:#34245a;border-color:var(--purple);color:white}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s;cursor:pointer}.card:hover{transform:translateY(-4px);border-color:#7553b5}.poster{height:220px;position:relative;background:#201b38}.poster img{width:100%;height:100%;object-fit:cover;display:block}.tag{position:absolute;top:10px;left:10px;background:#090914d9;border:1px solid #ffffff30;border-radius:7px;padding:3px 7px;font-size:11px}.card-info{padding:11px}.card h3{font-size:14px;margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{color:var(--muted);font-size:12px}.empty{color:var(--muted);padding:28px;text-align:center;grid-column:1/-1;background:var(--panel);border-radius:14px}.notice{margin-top:28px;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:#111122;color:var(--muted);font-size:13px}footer{border-top:1px solid var(--line);padding:25px 20px;text-align:center;color:var(--muted);font-size:13px}
+.modal{display:none;position:fixed;inset:0;z-index:10;background:#000c;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{width:min(680px,100%);background:var(--panel);border:1px solid #514080;border-radius:18px;padding:20px;position:relative}.close{position:absolute;right:15px;top:12px;background:transparent;border:0;color:white;font-size:25px;cursor:pointer}.video-box{aspect-ratio:16/9;background:#05050b;border-radius:12px;display:grid;place-items:center;color:var(--muted);text-align:center;padding:20px;margin:12px 0}.dialog h2{margin:0 35px 5px 0}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:210px}}
+@media(max-width:600px){.nav{flex-wrap:wrap;gap:12px}.brand{font-size:20px}nav{order:3;width:100%;margin:0;justify-content:space-between;font-size:13px}.search{margin-left:auto}.search input{width:145px}.hero{padding:24px;min-height:300px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.poster{height:195px}.section-head{align-items:flex-start;flex-direction:column;gap:12px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="#">ANI<span>VERSE</span></a>
+  <nav><a href="#home">Home</a><a href="#catalog">Explore</a><a href="#about">About</a></nav>
+  <div class="search"><input id="search" type="search" placeholder="Search anime..." aria-label="Search anime"></div>
+</div></header>
+<main id="home">
+<section class="hero">
+ <div class="hero-content"><div class="eyebrow">Your anime universe</div><h1>Find your next<br>favorite story.</h1><p>Explore action, adventure, fantasy and more. A clean home for your anime watchlist and discoveries.</p><a class="btn" href="#catalog">Explore anime</a><a class="btn secondary" href="#about">About us</a></div>
+</section>
+<section id="catalog">
+ <div class="section-head"><h2>Explore anime</h2><div class="filters" id="filters">
+  <button class="chip active" data-genre="All">All</button><button class="chip" data-genre="Action">Action</button><button class="chip" data-genre="Adventure">Adventure</button><button class="chip" data-genre="Fantasy">Fantasy</button><button class="chip" data-genre="Drama">Drama</button>
+ </div></div>
+ <div class="grid" id="grid"></div>
+</section>
+<section id="about" class="notice"><strong style="color:white">Welcome to AniVerse.</strong> This is your starter anime discovery website. Add only videos you own or are licensed to stream. The sample titles below are catalogue placeholders; connect each title to an authorised video source before publishing.</section>
+</main>
+<footer>© <span id="year"></span> AniVerse · Made for anime fans</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog"><button class="close" id="close" aria-label="Close">×</button><h2 id="modalTitle">Anime title</h2><div class="meta" id="modalMeta"></div><div class="video-box">Your authorised video player goes here.<br><small>Add a licensed video embed URL in the site code before publishing.</small></div><p id="modalDesc" class="meta"></p></div></div>
+<script>
+const anime=[
+ {title:"Demon Slayer",genre:"Action",year:"2019",type:"Series",desc:"A young swordsman begins a dangerous journey to protect the people he loves.",img:"https://images.unsplash.com/photo-1578632767115-351773f6cd7f?auto=format&fit=crop&w=600&q=80"},
+ {title:"One Piece",genre:"Adventure",year:"1999",type:"Series",desc:"A crew of adventurers sails toward the ultimate treasure.",img:"https://images.unsplash.com/photo-1601850494422-3cf14624b0b3?auto=format&fit=crop&w=600&q=80"},
+ {title:"Jujutsu Kaisen",genre:"Action",year:"2020",type:"Series",desc:"A student enters a hidden world of curses and sorcery.",img:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80"},
+ {title:"Your Name",genre:"Drama",year:"2016",type:"Movie",desc:"Two teenagers discover a mysterious connection across time and distance.",img:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=600&q=80"},
+ {title:"Made in Abyss",genre:"Fantasy",year:"2017",type:"Series",desc:"A daring expedition descends into a vast and mysterious world.",img:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80"},
+ {title:"Spy x Family",genre:"Adventure",year:"2022",type:"Series",desc:"An unusual family tries to keep its secret identities hidden.",img:"https://images.unsplash.com/photo-1518709594023-6eab9bab7b23?auto=format&fit=crop&w=600&q=80"},
+ {title:"Violet Evergarden",genre:"Drama",year:"2018",type:"Series",desc:"A former soldier learns to understand emotion through letters.",img:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=600&q=80"},
+ {title:"Fairy Tail",genre:"Fantasy",year:"2009",type:"Series",desc:"A guild of spirited wizards takes on magical adventures.",img:"https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=600&q=80"},
+ {title:"Haikyuu!!",genre:"Drama",year:"2014",type:"Series",desc:"A determined volleyball player chases a big dream.",img:"https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=600&q=80"},
+ {title:"Fullmetal Alchemist",genre:"Action",year:"2009",type:"Series",desc:"Two brothers search for a way to restore what they lost.",img:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80"}
+];
+let genre="All";
+const grid=document.getElementById("grid"),search=document.getElementById("search");
+function render(){const q=search.value.toLowerCase();const items=anime.filter(a=>(genre==="All"||a.genre===genre)&&a.title.toLowerCase().includes(q));grid.innerHTML=items.length?items.map((a,i)=>`<article class="card" data-title="${a.title}"><div class="poster"><img loading="lazy" src="${a.img}" alt="${a.title} artwork"><span class="tag">${a.type}</span></div><div class="card-info"><h3>${a.title}</h3><div class="meta">${a.year} · ${a.genre}</div></div></article>`).join(""):'<div class="empty">No titles found. Try another search.</div>';grid.querySelectorAll(".card").forEach(c=>c.addEventListener("click",()=>openAnime(anime.find(a=>a.title===c.dataset.title))));}
+function openAnime(a){document.getElementById("modalTitle").textContent=a.title;document.getElementById("modalMeta").textContent=`${a.year} · ${a.genre} · ${a.type}`;document.getElementById("modalDesc").textContent=a.desc;document.getElementById("modal").classList.add("show")}
+document.getElementById("close").onclick=()=>document.getElementById("modal").classList.remove("show");
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("show")});
+search.addEventListener("input",render);
+document.getElementById("filters").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{genre=b.dataset.genre;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));render()}));
+document.getElementById("year").textContent=new Date().getFullYear();render();
+</script>
+</body></html>
